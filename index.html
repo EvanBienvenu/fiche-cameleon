@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche produit Caméléon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bandeau">
+    <strong>DECATHLON</strong> · Fiche Caméléon
+  </header>
+
+  <nav aria-label="Choix du produit">
+    <button data-id="300219">Chaussettes</button>
+    <button data-id="342976">Vélo Gravel</button>
+  </nav>
+
+  <div class="outils" role="toolbar" aria-label="Options d'accessibilité">
+    <button id="btn-plus" aria-label="Agrandir le texte">A+</button>
+    <button id="btn-moins" aria-label="Réduire le texte">A-</button>
+    <button id="btn-epure" aria-pressed="false">Mode épuré</button>
+    <button id="btn-audio">🔊 Écouter</button>
+    <label for="niveau">Je suis :</label>
+    <select id="niveau">
+      <option value="debutant">Débutant</option>
+      <option value="expert">Expert</option>
+    </select>
+  </div>
+
+  <main id="fiche"></main>
+
+  <script src="app.js"></script>
+</body>
+</html>

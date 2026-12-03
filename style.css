@@ -1,0 +1,228 @@
+/* ===== Base ===== */
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 1rem;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ===== Profils caméléon ===== */
+body[data-profil="simple"] {
+  background: #f4f8ff;
+  color: #1a1a1a;
+}
+
+body[data-profil="technique"] {
+  background: #101418;
+  color: #eeeeee;
+}
+
+/* ===== Bandeau ===== */
+.bandeau {
+  background: #0082c3;
+  color: white;
+  padding: 0.8rem 1rem;
+  margin: -1rem -1rem 1rem;
+  font-size: 1.2rem;
+}
+
+/* ===== Navigation produits + barre d'outils ===== */
+nav,
+.outils {
+  max-width: 1100px;
+  margin: 0.5rem auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+nav button {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid #0082c3;
+  border-radius: 8px;
+  background: white;
+  color: #0082c3;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ===== Contenu centré ===== */
+#fiche {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== Photo à gauche, infos à droite ===== */
+.haut-fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.haut-fiche img {
+  width: 100%;
+  max-width: 380px;
+  justify-self: center;
+  border-radius: 12px;
+  background: white;
+}
+
+.marque {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin: 0;
+}
+
+.prix {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0082c3;
+}
+
+/* Sur téléphone : une seule colonne */
+@media (max-width: 700px) {
+  .haut-fiche {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Tableau technique (vélo) ===== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 900px;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #2a3440;
+}
+
+th {
+  color: #4fc3f7;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  width: 30%;
+}
+
+/* ===== Boutons de lot (chaussettes) ===== */
+body[data-profil="simple"] #fiche button {
+  font-size: 1.1rem;
+  padding: 0.6rem 1.2rem;
+  margin-right: 0.5rem;
+  border: 2px solid #0082c3;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+}
+
+/* ===== Débutant / Expert ===== */
+.en-clair {
+  list-style: none;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+details {
+  border-bottom: 1px solid #2a3440;
+  padding: 0.5rem 0;
+  max-width: 900px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #4fc3f7;
+}
+
+/* ===== Accessoires ===== */
+.accessoires {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.carte {
+  border: 1px solid #0082c3;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 200px;
+}
+
+/* ===== Durabilité ===== */
+.durable {
+  list-style: none;
+  padding: 1rem;
+  border-left: 4px solid #3cb371;
+  max-width: 900px;
+}
+
+.durable li {
+  margin-bottom: 0.5rem;
+}
+
+.durable a {
+  color: #3cb371;
+}
+
+/* ===== Avis ===== */
+.liste-avis {
+  list-style: none;
+  padding: 0;
+  max-width: 900px;
+}
+
+.avis {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.badge {
+  background: #0082c3;
+  color: white;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  margin-left: 0.5rem;
+}
+
+/* ===== Accessibilité ===== */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #ffbf00;
+  outline-offset: 2px;
+}
+
+/* ===== Mode épuré (toujours en dernier) ===== */
+body.epure {
+  background: #fffdf5;
+  color: #111;
+  line-height: 1.8;
+}
+
+body.epure #fiche {
+  max-width: 70ch;
+}
+
+body.epure .haut-fiche {
+  display: block;
+}
+
+body.epure img,
+body.epure .accessoires,
+body.epure h2:has(+ .accessoires) {
+  display: none;
+}
