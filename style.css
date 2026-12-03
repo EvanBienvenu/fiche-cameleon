@@ -1,4 +1,3 @@
-/* ===== Base ===== */
 body {
   font-family: system-ui, sans-serif;
   margin: 0;
@@ -6,7 +5,6 @@ body {
   transition: background 0.4s, color 0.4s;
 }
 
-/* ===== Profils caméléon ===== */
 body[data-profil="simple"] {
   background: #f4f8ff;
   color: #1a1a1a;
@@ -17,7 +15,6 @@ body[data-profil="technique"] {
   color: #eeeeee;
 }
 
-/* ===== Bandeau ===== */
 .bandeau {
   background: #0082c3;
   color: white;
@@ -26,7 +23,6 @@ body[data-profil="technique"] {
   font-size: 1.2rem;
 }
 
-/* ===== Navigation produits + barre d'outils ===== */
 nav,
 .outils {
   max-width: 1100px;
@@ -48,13 +44,11 @@ nav button {
   cursor: pointer;
 }
 
-/* ===== Contenu centré ===== */
 #fiche {
   max-width: 1100px;
   margin: 0 auto;
 }
 
-/* ===== Photo à gauche, infos à droite ===== */
 .haut-fiche {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -84,14 +78,12 @@ nav button {
   color: #0082c3;
 }
 
-/* Sur téléphone : une seule colonne */
 @media (max-width: 700px) {
   .haut-fiche {
     grid-template-columns: 1fr;
   }
 }
 
-/* ===== Tableau technique (vélo) ===== */
 table {
   border-collapse: collapse;
   width: 100%;
@@ -111,7 +103,6 @@ th {
   width: 30%;
 }
 
-/* ===== Boutons de lot (chaussettes) ===== */
 body[data-profil="simple"] #fiche button {
   font-size: 1.1rem;
   padding: 0.6rem 1.2rem;
@@ -122,7 +113,6 @@ body[data-profil="simple"] #fiche button {
   cursor: pointer;
 }
 
-/* ===== Débutant / Expert ===== */
 .en-clair {
   list-style: none;
   padding: 0;
@@ -142,7 +132,6 @@ summary {
   color: #4fc3f7;
 }
 
-/* ===== Accessoires ===== */
 .accessoires {
   display: flex;
   gap: 1rem;
@@ -158,7 +147,6 @@ summary {
   width: 200px;
 }
 
-/* ===== Durabilité ===== */
 .durable {
   list-style: none;
   padding: 1rem;
@@ -174,7 +162,6 @@ summary {
   color: #3cb371;
 }
 
-/* ===== Avis ===== */
 .liste-avis {
   list-style: none;
   padding: 0;
@@ -197,7 +184,6 @@ summary {
   margin-left: 0.5rem;
 }
 
-/* ===== Accessibilité ===== */
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
@@ -206,7 +192,6 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== Mode épuré (toujours en dernier) ===== */
 body.epure {
   background: #fffdf5;
   color: #111;
@@ -225,4 +210,51 @@ body.epure img,
 body.epure .accessoires,
 body.epure h2:has(+ .accessoires) {
   display: none;
+}
+
+.frise {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  list-style: none;
+  padding: 0.5rem 0 1rem;
+}
+
+.expo {
+  flex: 0 0 220px;
+  border-top: 4px solid #0082c3;
+  background: rgba(127, 127, 127, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.expo.futur {
+  border-top-color: #a970ff;
+}
+
+.annee {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #0082c3;
+}
+
+.futur .annee {
+  color: #a970ff;
+}
+
+.raviver {
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.flou strong,
+.flou p {
+  filter: blur(5px);
+  transition: filter 0.6s;
+}
+
+body.epure .flou strong,
+body.epure .flou p {
+  filter: none;
 }
